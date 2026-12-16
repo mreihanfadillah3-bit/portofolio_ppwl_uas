@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
+use App\Http\Controllers\CategoryController;
 
 require __DIR__.'/auth.php';
 
@@ -37,6 +38,9 @@ Route::prefix('post')
             '/items/{project}/images/{image}',
             [ProjectGalleryController::class, 'destroy']
         )->name('items.images.destroy');
+
+        Route::resource('categories', CategoryController::class)
+            ->except(['show']);
 
     });
 
