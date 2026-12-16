@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\StatisticsController;
 
 require __DIR__.'/auth.php';
 
@@ -13,32 +14,38 @@ require __DIR__.'/auth.php';
 
 
 // === SECTION FARREL (ADMIN PANEL) ===
-// === SECTION FARREL (ADMIN PANEL) ===
 
 Route::prefix('post')
     ->name('post.')
     ->middleware(['auth', 'admin'])
     ->group(function () {
 
+        // Dashboard Admin
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+        // Statistik Admin
+        Route::get('/statistics', [StatisticsController::class, 'index'])
+            ->name('statistics');
+
+        // CRUD Item Portofolio
         Route::resource('items', ProjectController::class)
             ->parameters(['items' => 'project'])
             ->except(['show']);
 
-        // Upload gambar galeri
+        // Upload Galeri
         Route::post(
             '/items/{project}/images',
             [ProjectGalleryController::class, 'store']
         )->name('items.images.store');
 
-        // Hapus gambar galeri
+        // Hapus Galeri
         Route::delete(
             '/items/{project}/images/{image}',
             [ProjectGalleryController::class, 'destroy']
         )->name('items.images.destroy');
 
+        // CRUD Kategori
         Route::resource('categories', CategoryController::class)
             ->except(['show']);
 
