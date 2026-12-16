@@ -54,7 +54,7 @@
 
     </div>
 
-    {{-- Form galeri akan ditambahkan di sini pada tahap berikutnya --}}
+    @include('post.items._gallery')
 
 </div>
 
