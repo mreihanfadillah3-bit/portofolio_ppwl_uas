@@ -28,7 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(return redirect()->intended(route('post.dashboard', absolute: false)););
+        if ($request->user()->role === 'admin') {
+            return redirect()->intended(route('admin.contacts.index'));
+        }
+
+        return redirect()->intended('/');
     }
 
     /**
