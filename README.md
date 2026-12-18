@@ -1,58 +1,113 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portofolio Kelompok — Katalog Karya Digital
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi katalog portofolio berbasis Laravel 13 untuk menampilkan karya tim, pencarian & filter lanjutan, panel admin CRUD, galeri gambar, queue notifikasi pesan masuk, REST API, serta deployment Docker Compose.
 
-## About Laravel
+## Domain & Fitur Kelompok
+- **Tema Domain:** Portofolio Karya Digital
+- **Field Khusus Domain (tabel `projects`):** `project_url` dan `project_date`
+- **2 Fitur Tambahan Kelompok:**
+  1. **Filter Rentang Tanggal** (`date_from` sampai `date_to` berdasarkan `project_date` di `/items`)
+  2. **Halaman Statistik Admin** (`/post/statistics` — ringkasan status item, jumlah item per kategori & tag, serta statistik pesan masuk)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Instalasi Lokal
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/mreihanfadillah3-bit/portofolio_ppwl_uas.git
+cd portofolio_ppwl_uas
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan storage:link
+php artisan migrate:fresh --seed
+```
+Lalu jalankan server lokal dan queue worker di dua terminal terpisah:
+```bash
+php artisan serve
+php artisan queue:work
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Akun Contoh
+- **Admin:** `admin@example.com` / `password123`
+- **User Biasa:** `user@example.com` / `password123`
 
-## Contributing
+## Daftar Endpoint REST API
+- `GET /api/items` — Daftar proyek berstatus `published` (mendukung `?category=` dan `?featured=1`)
+- `GET /api/items/{slug}` — Detail satu proyek `published`
+- `GET /api/categories` — Daftar kategori beserta jumlah proyek `published`
+- `GET /api/tags` — Daftar seluruh tag
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Deployment Docker Compose
+Pastikan `.env` sudah ada (minimal memiliki `APP_KEY`), lalu jalankan:
+```bash
+docker compose up -d --build
+docker compose exec -u www-data app php artisan migrate:fresh --seed --force
+docker compose exec -u www-data app php artisan optimize
+```
+Aplikasi berjalan dalam mode `production` (`APP_ENV=production`, `APP_DEBUG=false`) dengan 3 service (`app`, `queue`, `db` MariaDB) dan dapat diakses di `http://localhost:8080`.
 
-## Code of Conduct
+## Diagram ERD
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PROJECTS : "memiliki"
+    PROJECTS ||--o{ PROJECT_IMAGES : "punya_galeri"
+    PROJECTS }o--o{ TAGS : "project_tag"
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    USERS {
+        bigint id PK
+        string name
+        string email
+        enum role
+    }
+    CATEGORIES {
+        bigint id PK
+        string name
+        string slug
+    }
+    TAGS {
+        bigint id PK
+        string name
+        string slug
+    }
+    PROJECTS {
+        bigint id PK
+        bigint category_id FK
+        string title
+        string slug
+        string short_description
+        text description
+        enum status
+        date project_date
+        string project_url
+        string repository_url
+        string thumbnail
+        boolean is_featured
+    }
+    PROJECT_IMAGES {
+        bigint id PK
+        bigint project_id FK
+        string image
+        string caption
+        int sort_order
+    }
+    CONTACTS {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+    }
+```
 
-## Security Vulnerabilities
+## Video UAS
+- Video demo kelompok: <link-video-demo>
+- Video bedah kode Reihan: <link-video-reihan>
+- Video bedah kode Farrel: <link-video-farrel>
+- Video bedah kode Esqi: <link-video-esqi>
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Pembagian Kerja
+| Anggota | NIM | Fitur yang dikerjakan | File utama |
+| ------- | --- | --------------------- | ---------- |
+| Reihan  | <NIM-Reihan> | Halaman publik, search/filter/sorting, filter rentang tanggal, cache publik | `PortfolioController`, `PortfolioCache`, `views/portofolio/*` |
+| Farrel  | <NIM-Farrel> | Dashboard 5 card, CRUD item, thumbnail/gallery, CRUD kategori + invalidation, statistik admin | `DashboardController`, `ProjectController`, `CategoryController`, `StatisticsController`, `views/post/*` |
+| Esqi    | <NIM-Esqi> | REST API + Resource + Rate limit, form kontak + queue/failed job, admin contacts, feature tests, Docker | `ProjectApiController`, `CategoryApiController`, `TagApiController`, `ProjectResource`, `ContactController`, `SendContactNotification`, `tests/Feature/*`, `docker-compose.yml` |
