@@ -1,3 +1,5 @@
+name: portofolio-kelompok
+
 services:
   app:
     build:
@@ -7,17 +9,25 @@ services:
     restart: unless-stopped
     ports:
       - "8080:80"
-    env_file:
-      - .env
     environment:
-      APP_ENV: local
-      APP_DEBUG: "true"
+      APP_ENV: production
+      APP_DEBUG: "false"
       APP_URL: http://localhost:8080
-      DB_CONNECTION: sqlite
-      DB_DATABASE: /var/www/html/database/database.sqlite
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DOCKER_DB_DATABASE:-portfolio_db}
+      DB_USERNAME: ${DOCKER_DB_USERNAME:-portfolio_user}
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:-portfolio_secret}
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
     volumes:
-      - database_data:/var/www/html/database
+      - ./.env:/var/www/html/.env:ro
       - storage_data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
 
   queue:
     build:
@@ -25,18 +35,45 @@ services:
       dockerfile: Dockerfile
     container_name: portofolio_queue
     restart: unless-stopped
-    env_file:
-      - .env
+    user: www-data
     environment:
-      APP_ENV: local
-      DB_CONNECTION: sqlite
-      DB_DATABASE: /var/www/html/database/database.sqlite
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DOCKER_DB_DATABASE:-portfolio_db}
+      DB_USERNAME: ${DOCKER_DB_USERNAME:-portfolio_user}
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:-portfolio_secret}
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
     volumes:
-      - database_data:/var/www/html/database
+      - ./.env:/var/www/html/.env:ro
       - storage_data:/var/www/html/storage
     depends_on:
-      - app
-    command: php artisan queue:work --tries=3 --timeout=90
+      app:
+        condition: service_started
+      db:
+        condition: service_healthy
+    command: php artisan queue:work --sleep=3 --tries=3 --timeout=90
+
+  db:
+    image: mariadb:11.4
+    container_name: portofolio_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DOCKER_DB_DATABASE:-portfolio_db}
+      MARIADB_USER: ${DOCKER_DB_USERNAME:-portfolio_user}
+      MARIADB_PASSWORD: ${DOCKER_DB_PASSWORD:-portfolio_secret}
+      MARIADB_ROOT_PASSWORD: ${DOCKER_DB_ROOT_PASSWORD:-root_secret}
+    volumes:
+      - database_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
 volumes:
   database_data:
