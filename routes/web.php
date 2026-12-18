@@ -54,15 +54,22 @@ Route::prefix('post')
         Route::resource('categories', CategoryController::class)
             ->except(['show']);
 
+        // Pesan Masuk Admin (/post/contacts)
+        Route::get('/contacts', [ContactAdminController::class, 'index'])
+            ->name('contacts.index');
+        Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])
+            ->name('contacts.show');
+
     });
 
 
 // === SECTION ESQI (CONTACT & ADMIN CONTACTS) ===
 
 Route::get('/contact', [ContactController::class, 'index'])
-    ->name('contact.index');
+    ->name('contact');
 
 Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
     ->name('contact.store');
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')

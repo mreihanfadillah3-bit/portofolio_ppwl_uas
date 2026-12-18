@@ -29,7 +29,7 @@ class ContactController extends Controller
         SendContactNotification::dispatch($contact);
 
         return redirect()
-            ->route('contact.index')
+            ->route('contact')
             ->with('success', 'Pesan berhasil dikirim. Terima kasih!');
     }
 }
