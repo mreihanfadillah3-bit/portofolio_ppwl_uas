@@ -131,6 +131,14 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        \Illuminate\Database\Eloquent\Collection::class,
+        \Illuminate\Support\Collection::class,
+        \App\Models\Project::class,
+        \App\Models\Category::class,
+        \App\Models\Tag::class,
+        \Illuminate\Support\Carbon::class,
+        \Carbon\CarbonImmutable::class,
+    ],
 
 ];
