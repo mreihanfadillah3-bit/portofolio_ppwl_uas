@@ -65,4 +65,18 @@ class Project extends Model
     {
         return $this->hasMany(ProjectImage::class)->orderBy('sort_order');
     }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', 'published');
+    }
+
+    public function scopeSearch(Builder $query, string $keyword): Builder
+    {
+        return $query->where(function (Builder $w) use ($keyword) {
+            $w->where('title', 'like', "%{$keyword}%")
+                ->orWhere('short_description', 'like', "%{$keyword}%")
+                ->orWhere('description', 'like', "%{$keyword}%");
+        });
+    }
 }
