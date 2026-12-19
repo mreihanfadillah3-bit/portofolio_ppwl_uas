@@ -100,14 +100,14 @@ erDiagram
 ```
 
 ## Video UAS
-- Video demo kelompok: <link-video-demo>
-- Video bedah kode Reihan: <link-video-reihan>
+- Video demo kelompok: https://youtu.be/bAmew9AmcsQ
+- Video bedah kode Reihan: https://youtu.be/QMBfavSDvig
 - Video bedah kode Farrel: <link-video-farrel>
 - Video bedah kode Esqi: <link-video-esqi>
 
 ## Pembagian Kerja
 | Anggota | NIM | Fitur yang dikerjakan | File utama |
 | ------- | --- | --------------------- | ---------- |
-| Reihan  | <NIM-Reihan> | Halaman publik, search/filter/sorting, filter rentang tanggal, cache publik | `PortfolioController`, `PortfolioCache`, `views/portofolio/*` |
-| Farrel  | <NIM-Farrel> | Dashboard 5 card, CRUD item, thumbnail/gallery, CRUD kategori + invalidation, statistik admin | `DashboardController`, `ProjectController`, `CategoryController`, `StatisticsController`, `views/post/*` |
-| Esqi    | <NIM-Esqi> | REST API + Resource + Rate limit, form kontak + queue/failed job, admin contacts, feature tests, Docker | `ProjectApiController`, `CategoryApiController`, `TagApiController`, `ProjectResource`, `ContactController`, `SendContactNotification`, `tests/Feature/*`, `docker-compose.yml` |
+| Muhammad Reihan Fadillah | 25/556528/SV/25950 | Halaman publik, search/filter/sorting, filter rentang tanggal, cache publik | `PortfolioController`, `PortfolioCache`, `views/portofolio/*` |
+| Farrel Raditya | 25/557571/SV/26195 | Dashboard 5 card, CRUD item, thumbnail/gallery, CRUD kategori + invalidation, statistik admin | `DashboardController`, `ProjectController`, `CategoryController`, `StatisticsController`, `views/post/*` |
+| Hammaam Muhammad Shidqii W. | 25/563968/SV/26781 | REST API + Resource + Rate limit, form kontak + queue/failed job, admin contacts, feature tests, Docker | `ProjectApiController`, `CategoryApiController`, `TagApiController`, `ProjectResource`, `ContactController`, `SendContactNotification`, `tests/Feature/*`, `docker-compose.yml` |
