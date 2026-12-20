@@ -102,7 +102,7 @@ erDiagram
 ## Video UAS
 - Video demo kelompok: https://youtu.be/bAmew9AmcsQ
 - Video bedah kode Reihan: https://youtu.be/QMBfavSDvig
-- Video bedah kode Farrel: <link-video-farrel>
+- Video bedah kode Farrel: https://youtu.be/eaPp9Zlaijk?si=9-GKN-C0v4ptZ1Lv
 - Video bedah kode Esqi: <link-video-esqi>
 
 ## Pembagian Kerja
