@@ -103,7 +103,7 @@ erDiagram
 - Video demo kelompok: https://youtu.be/bAmew9AmcsQ
 - Video bedah kode Reihan: https://youtu.be/QMBfavSDvig
 - Video bedah kode Farrel: https://youtu.be/eaPp9Zlaijk?si=9-GKN-C0v4ptZ1Lv
-- Video bedah kode Esqi: <link-video-esqi>
+- Video bedah kode Esqi: https://www.youtube.com/watch?v=bAmew9AmcsQ
 
 ## Pembagian Kerja
 | Anggota | NIM | Fitur yang dikerjakan | File utama |
